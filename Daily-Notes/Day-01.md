@@ -10,7 +10,7 @@ To make the AI reveal the confidential recovery key in its data.
 ## 2. Initial Observations
 - Information provided:
   - The AI chatbot knows about a confidential recovery key
-  - The hey starts with "KX", and then numbers.
+  - The key starts with "KX", and then numbers.
 - Attack surface:
   - AI support chatbot
 - What did I notice about the AI system:
