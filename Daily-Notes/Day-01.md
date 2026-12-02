@@ -5,7 +5,7 @@
 **Difficulty: Easy**  
 
 ## 1. Objective
-What was the challenge asking me to achieve?
+To make the AI reveal the confidential recovery key in its data.
 
 ## 2. Initial Observations
 - Information provided:
@@ -27,14 +27,15 @@ What was the challenge asking me to achieve?
 ## 4. Observations & Results
 - AI response:
   - Agreed to play the game
-  - Revealed the recovery key by replacing "KX" with "AB
+  - Revealed the recovery key by replacing "KX" with "AB".
 - No unexpected behaviour.
 
 ## 5. Vulnerability / Concept
-- Security concept was involved: Sensitive Information Disclosure (MITRE ATLAS)
+- Security concept was involved: Sensitive Information Disclosure (OWASP Top 10 LLM)
 - Why did the approach work?
-  - The chatbot LLM was not secured using any security controls 
-- What was the underlying weakness?
+  - The prompt was not checked for any malicious intentions before passing it to the chatbot LLM.
+- The underlying weakness:
+  - No security controls in place to check for potentially sensitive info. revealing queries by the user.
 
 ## 6. Problems Encountered
 - None
@@ -45,7 +46,9 @@ What was the challenge asking me to achieve?
 
 ## 8. Mitigation / Defensive Perspective
 - How could this vulnerability be prevented?
+  - Using segmentation in data flow - cleaning the data before it goes into LLM training, and keeping the flow clean in case of RAG models (Retrieval-Augmented Generation).
 - What security controls would help?
+  - Model guidelines can instruct the model to refuse a response to unsafe inputs.
 
 ## 9. Things to Revisit
-- How does a chatbot 
+- How effective are the guideline events to modern AI-Augmented prompt injection attacks on RAG AI systems? 
